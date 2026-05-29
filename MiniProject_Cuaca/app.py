@@ -1,11 +1,14 @@
 from flask import Flask, render_template, request
 import pandas as pd
 import joblib
+import os
 
 app = Flask(__name__)
 
 # Load Model AI yang sudah kamu bikin
-model = joblib.load('model_cuaca.pkl')
+base_dir = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(base_dir, 'model_cuaca.pkl')
+model = joblib.load(model_path)
 
 @app.route('/', methods=['GET', 'POST'])
 def home():
